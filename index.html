@@ -269,8 +269,8 @@ const FACE='<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><circle cx=
 const n0=new Date(),today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 const dated=DATED;
 const cur=today.getFullYear()<YEAR?new Date(YEAR,0,1):today.getFullYear()>YEAR?new Date(YEAR,11,31):today;
-/* القوائم المفتوحة: أعمال الشهر مفتوحة من البداية */
-const open={m:true,a:false};
+/* القوائم مقفلة من البداية وتنفتح بالضغط */
+const open={m:false,a:false};
 let mon=cur.getMonth()+1,view='month';
 /* لو اليوم نفسه عليه موعد، تطلع النوت مباشرة */
 const auto=m=>m===cur.getMonth()+1&&dated.some(t=>t.days[m-1]===cur.getDate())?cur.getDate():0;
