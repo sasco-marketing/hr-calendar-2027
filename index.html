@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .glass{background:linear-gradient(160deg,#1b2a4a80,#1b2a4ab8);border:1px solid #ffffff3d;border-radius:32px;
  -webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4);
  box-shadow:0 24px 60px #0006,inset 0 1px 0 #ffffff4d}
-.wrap{max-width:900px;margin:auto;padding:26px max(16px,3vw) 48px}
+.wrap{max-width:900px;margin:auto;padding:26px clamp(16px,3vw,28px) 48px}
 header{display:flex;align-items:center;gap:48px;margin-bottom:20px;padding:14px 26px}
 .logo{width:112px;flex:none}.logo path{fill:#fff!important}.logo svg{display:block;width:100%}
 h1{flex:1;font-size:clamp(22px,2.8vw,32px);line-height:1.25;font-weight:700;color:var(--deep)}
@@ -80,15 +80,18 @@ button.day.lock:hover{background:var(--close)}button.day.sal:hover{background:#0
 .cal h3{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;padding-bottom:7px}
 .qb{background:#ffffff26;border:1px solid #ffffff2b;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:500;line-height:1.4;display:flex;align-items:center}
 .qb.in{border-start-start-radius:0;border-end-start-radius:0}.qb.out{border-start-end-radius:0;border-end-end-radius:0}
-[lang=en] body,#lang[lang=en]{font-family:"Neo Sans Pro","Neo Sans Arabic",Tahoma,Arial,sans-serif}#lang[lang=ar]{font-family:"Neo Sans Arabic",Tahoma,Arial,sans-serif}
+[lang=en] body,#lang{font-family:"Neo Sans Pro","Neo Sans Arabic",Tahoma,Arial,sans-serif}
+#lang{display:flex;flex:none;background:#ffffff1f;border-radius:14px;padding:2px}
+#lang button{position:relative;width:32px;height:22px;border-radius:12px;font-size:12px;font-weight:500;line-height:1;color:var(--soft)}
+#lang button::after{content:"";position:absolute;inset:-11px 0}
+#lang [aria-pressed=true]{background:#fff;color:#1b2a4a}
 [dir=ltr] #prev svg,[dir=ltr] #next svg{transform:scaleX(-1)}
-.top #lang{width:auto;padding:0 20px;border-radius:24px;font-weight:500}#lang span+span{display:none}[lang=en] h1{font-size:clamp(20px,2.6vw,29px)}[lang=en] h2{font-size:clamp(30px,4vw,42px)}
-@media(max-width:860px){.top #lang{width:48px;padding:0}#lang span{display:none}#lang span+span{display:block}#lang[lang=ar] span{position:relative;top:-4px}}
-@media(max-width:740px){.wrap{padding-top:16px}h1{font-size:clamp(16px,5.1vw,22px)}header{gap:24px;margin-bottom:16px;padding:14px 18px}.logo{width:84px}
+[lang=en] h1{font-size:clamp(18px,2.45vw,24px)}[lang=en] h2{font-size:clamp(30px,4vw,42px)}
+@media(max-width:740px){.wrap{padding-top:46px}header{position:relative}#lang{position:absolute;top:-35px;inset-inline-end:6px}[dir=rtl] #lang{left:6px;right:auto}[dir=ltr] #lang{right:6px;left:auto}h1{font-size:clamp(16px,5.1vw,22px)}header{gap:24px;margin-bottom:16px;padding:14px 18px}.logo{width:84px}
  .glass{border-radius:26px}
- .cal{padding:16px 12px 18px}.top{padding-inline:8px}.top{flex-wrap:wrap}.top h2{flex:1 1 calc(100% - 70px);font-size:clamp(23px,7.6vw,33px)}[lang=en] h1{font-size:clamp(14px,4.35vw,20px)}[lang=en] .seg button{padding:0 12px}.seg{margin-inline-end:auto}.days{column-gap:2px}.days b{font-size:13px}.day{height:46px;font-size:18px;border-radius:13px;flex-direction:column;gap:0}.q3{gap:4px}.rib button{min-height:42px}.qm{padding:4px 6px 9px;border-radius:14px}.qm button{font-size:17px}.qm span{font-size:13px;padding:3px 6px;gap:3px;white-space:nowrap}.qm .face{width:14px}.qb{font-size:13px;padding:7px 8px;border-radius:10px}.day small{display:none}.day.sal .face{width:20px}
+ .cal{padding:16px 12px 18px}.top{padding-inline:8px}.top{flex-wrap:wrap}.top h2{flex:1 1 100%;font-size:clamp(23px,7.6vw,33px)}[lang=en] h1{font-size:clamp(14px,4.35vw,20px)}[lang=en] .seg button{padding:0 12px}.seg{margin-inline-end:auto}.days{column-gap:2px}.days b{font-size:13px}.day{height:46px;font-size:18px;border-radius:13px;flex-direction:column;gap:0}.q3{gap:4px}.rib button{min-height:42px}.qm{padding:4px 6px 9px;border-radius:14px}.qm button{font-size:17px}.qm span{font-size:13px;padding:3px 6px;gap:3px;white-space:nowrap}.qm .face{width:14px}.qb{font-size:13px;padding:7px 8px;border-radius:10px}.day small{display:none}.day.sal .face{width:20px}
 }
-@media(max-width:374px){.top{gap:6px}.top>button,.top #lang{width:40px;height:40px}.seg button{height:34px}[lang=en] .seg button{padding:0 8px;font-size:15px}[lang=en] .qm button{font-size:13px}[lang=en] .qb{font-size:12px;padding:7px 5px;hyphens:auto;overflow-wrap:anywhere}[lang=en] .qm .face{display:none}}
+@media(max-width:374px){.top{gap:6px}.top>button{width:40px;height:40px}.seg button{height:34px}[lang=en] .seg button{padding:0 8px;font-size:15px}[lang=en] .qm button{font-size:13px}[lang=en] .qb{font-size:12px;padding:7px 5px;hyphens:auto;overflow-wrap:anywhere}[lang=en] .qm .face{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.note{background:#1b2a4a}.glass{background:#1b2a4a;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
@@ -181,10 +184,11 @@ button.day.lock:hover{background:var(--close)}button.day.sal:hover{background:#0
   </g>
 </svg></div>
  <h1 id="ttl">الأعمال السنوية لقطاع الموارد البشرية</h1>
+ <div id="lang" dir="ltr" role="group" aria-label="اللغة Language"><button data-l="ar" lang="ar" aria-label="العربية">AR</button><button data-l="en" lang="en" aria-label="English">EN</button></div>
 </header>
 <main>
  <section class="cal glass">
-  <div class="top"><h2 id="mn" aria-live="polite"></h2><button id="lang"></button>
+  <div class="top"><h2 id="mn" aria-live="polite"></h2>
    <div class="seg" id="seg" role="group" aria-label="طريقة العرض"><button data-v="month">الشهر</button><button data-v="quarter">الربع</button></div>
    <button id="prev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
    <button id="next" aria-label="الشهر التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
@@ -255,16 +259,14 @@ ar:{dir:'rtl',title:'الأعمال السنوية لقطاع الموارد ا�
  quarter:q=>'الربع '+['الأول','الثاني','الثالث','الرابع'][q],any:(m,n)=>`طوال ${m}، في أي يوم من 1 إلى ${n}`,
  lock:'الإقفال',sal:'الرواتب',view:'طريقة العرض',vm:'الشهر',vq:'الربع',
  pm:'الشهر السابق',nm:'الشهر التالي',pq:'الربع السابق',nq:'الربع التالي',
- foot:'في حال إجراء أي تحديث على المواد، سيتم إعادة نشر الجدول السنوي الخاص بقطاع الموارد البشرية والشؤون الادارية',
- other:'en',long:'English',short:'EN',sw:'Switch to English'},
+ foot:'في حال إجراء أي تحديث على المواد، سيتم إعادة نشر الجدول السنوي الخاص بقطاع الموارد البشرية والشؤون الادارية'},
 en:{dir:'ltr',title:'Human Resources Sector Annual Activities',DEPTS:DEPTS_EN,t:t=>t.e,
  MN:['January','February','March','April','May','June','July','August','September','October','November','December'],
  WD:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WS:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
  quarter:q=>'Quarter '+(q+1),any:(m,n)=>`Throughout ${m}, on any day from 1 to ${n}`,
  lock:'Cut-off',sal:'Salary',view:'View',vm:'Month',vq:'Quarter',
  pm:'Previous month',nm:'Next month',pq:'Previous quarter',nq:'Next quarter',
- foot:'If any of these items are updated, the annual schedule of the Human Resources and Administrative Affairs Sector will be republished.',
- other:'ar',long:'العربية',short:'ع',sw:'التبديل إلى العربية'}};
+ foot:'If any of these items are updated, the annual schedule of the Human Resources and Administrative Affairs Sector will be republished.'}};
 let S=L.ar;
 const $=i=>document.getElementById(i);
 const FACE='<svg class="face" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="url(#fg)" stroke="#e08a00" stroke-width="1.5"/><g class="eye" fill="#4a2a00"><ellipse cx="22" cy="25" rx="4" ry="6"/><ellipse cx="42" cy="25" rx="4" ry="6"/></g><path d="M15 37c3 21 31 21 34 0z" fill="#6b2400"/><path d="M23 49c5-5 13-5 18 0-5 4.500-13 4.500-18 0z" fill="#ff5a5a"/></svg>';
@@ -358,11 +360,11 @@ function setLang(l){
  S=L[l]||L.ar;const H=document.documentElement;H.lang=S===L.en?'en':'ar';H.dir=S.dir;
  document.title=$('ttl').textContent=S.title;$('foot').textContent=S.foot;
  $('seg').setAttribute('aria-label',S.view);$('seg').children[0].textContent=S.vm;$('seg').children[1].textContent=S.vq;
- const b=$('lang');b.lang=S.other;b.setAttribute('aria-label',S.sw);b.innerHTML=`<span>${S.long}</span><span>${S.short}</span>`;
+ for(const b of $('lang').children)b.setAttribute('aria-pressed',b.dataset.l===H.lang);
  draw();if(sel)document.fonts.ready.then(draw);
 }
 /* يتذكر اللغة اللي اختارها الموظف على جهازه، والافتراضي عربي */
-$('lang').onclick=()=>{const l=S.other;setLang(l);try{localStorage.setItem('lang',l)}catch{}};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;setLang(l);try{localStorage.setItem('lang',l)}catch{}};
 let saved='ar';try{saved=localStorage.getItem('lang')||'ar'}catch{}
 setLang(saved);
 }
