@@ -209,39 +209,37 @@ const DATED=[
  {t:'الإقفال الشهري لاحتساب الرواتب',e:"Monthly payroll cut-off",k:'lock',days:[15,15,15,15,15,15,15,15,15,15,15,15]},
  {t:'تنفيذ الرواتب الشهرية',e:"Monthly salary payment",k:'sal',days:[27,28,28,27,27,27,27,26,27,27,28,27]}];
 const TASKS=[
- {t:'مراجعة وتحديث اتفاقيات مستوى الخدمة للموارد البشرية والشؤون الإدارية الدورية',e:"Periodic review and update of Human Resources and Administrative Affairs service level agreements",m:[1,4,7,10],p:['1/4','2/4','3/4','4/4']},
- {t:'إطلاق خطة التدريب السنوية (التدريب المبني على الجدارات)',e:"Launch the annual training plan (competency-based training)",m:[3]},
- {t:'تحليل الاحتياجات التدريبية',e:"Analyze training needs",m:[1,2],p:['1/2','2/2']},
+ {t:'تنفيذ برامج التدريب الفني والمهني حسب التخصصات',e:"Deliver technical and professional training programs by specialization",m:[7]},
+ {t:'تجديد وثيقة التأمين الطبي',e:"Renew the medical insurance policy",m:[7,8,9,10]},
+ {t:'مراجعة خطة التوظيف',e:"Review the recruitment plan",m:[6,8],p:['1/2','2/2']},
+ {t:'مراجعة فعالية خطة التدريب السنوية',e:"Review the effectiveness of the annual training plan",m:[6],p:['1/2']},
  {t:'مراجعة وتحسين الهيكل التنظيمي الدورية',e:"Periodic review and improvement of the organizational structure",m:[5,10],p:['1/2','2/2']},
  {t:'مراجعة أدوات حوكمة الموارد البشرية والشؤون الإدارية - السياسات، الإجراءات، الصلاحيات',e:"Review Human Resources and Administrative Affairs governance tools: policies, procedures and authorities",m:[5,10],p:['1/2','2/2']},
  {t:'مراجعة المواهب وتطوير القيادات',e:"Review talent and leadership development",m:[5],p:['1/2']},
- {t:'مراجعة خطة التوظيف',e:"Review the recruitment plan",m:[6,8],p:['1/2','2/2']},
- {t:'مراجعة فعالية خطة التدريب السنوية',e:"Review the effectiveness of the annual training plan",m:[6],p:['1/2']},
- {t:'تنفيذ برامج التدريب الفني والمهني حسب التخصصات',e:"Deliver technical and professional training programs by specialization",m:[7]},
- {t:'تجديد وثيقة التأمين الطبي',e:"Renew the medical insurance policy",m:[7,8,9,10]},
  {t:'مراجعة المواهب وخطط التعاقب',e:"Review talent and succession plans",m:[10],p:['2/2']},
+ {t:'مراجعة وتحديث اتفاقيات مستوى الخدمة للموارد البشرية والشؤون الإدارية الدورية',e:"Periodic review and update of Human Resources and Administrative Affairs service level agreements",m:[1,4,7,10],p:['1/4','2/4','3/4','4/4']},
+ {t:'إطلاق خطة التدريب السنوية (التدريب المبني على الجدارات)',e:"Launch the annual training plan (competency-based training)",m:[3]},
+ {t:'تحليل الاحتياجات التدريبية',e:"Analyze training needs",m:[1,2],p:['1/2','2/2']},
  {t:'قياس أثر التدريب وتقييم النتائج',e:"Measure training impact and evaluate results",m:[11,12],p:['1/2','2/2']},
  {t:'مراجعة ضوابط التعديلات على الرواتب',e:"Review controls on salary adjustments",m:[12]},
  {t:'الإقفال السنوي للرواتب وتجهيز بيانات العام التالي',e:"Close the annual payroll and prepare next year's data",m:[12]},
- {t:'مراجعة وإعداد واعتماد خطة القوى العاملة',e:"Review, prepare and approve the workforce plan",m:[1,2],p:['1/2','2/2']},
- {t:'مراجعة وإعداد واعتماد خطة القوى العاملة والوظائف الحرجة',e:"Review, prepare and approve the workforce and critical-role plan",m:[11,12]},
+ {t:'مراجعة وإعداد واعتماد خطة القوى العاملة',e:"Review, prepare and approve the workforce plan",m:[1,2,11,12],p:['1/2','2/2','1/2','2/2']},
  {t:'مراجعة وتحديث الأوصاف الوظيفية ومصفوفة الصلاحيات والأهداف الوظيفية',e:"Review and update job descriptions, the authority matrix and job objectives",m:[6,11]},
  {t:'إعداد خطة العمل السنوية لأعمال الموارد البشرية والشؤون الإدارية للعام القادم',e:"Prepare next year's annual work plan for Human Resources and Administrative Affairs",m:[11,12]},
  {t:'مراجعة المدراء الربعية لأداء فرق العمل',e:"Conduct quarterly manager reviews of team performance",m:[3,6,9,12],p:['QPR-1','QPR-2 / MYR','QPR-3','QPR-4 / EYR']},
  {t:'حصر احتياجات الإدارات من الخدمات والمرافق',e:"Identify departments' service and facility needs",m:[2]},
  {t:'مراجعة خطة تحسين بيئة ومرافق العمل',e:"Review the plan to improve the work environment and facilities",m:[1,2,6]},
- {t:'مراجعة وتحسين جودة بيانات الموظفين في المنصات الحكومية',e:"Review and improve the quality of employee data on government platforms",m:[3]},
- {t:'مراجعة بيانات الموظفين في المنصات الحكومية',e:"Review employee data on government platforms",m:[6,9]},
  {t:'جرد الأصول التابعة للقطاع وتحديث السجلات',e:"Inventory the sector's assets and update records",m:[11,12],p:['1/2','2/2']},
  {t:'مراجعة فعالية خطة التدريب السنوية',e:"Review the effectiveness of the annual training plan",m:[11],p:['2/2']},
- {t:'تنظيم فعالية اندماج موظفين',e:"Organize an employee engagement event",m:[1,3,5,7,9,12]},
+ {t:'تحديث بيانات الموظفين في الأنظمة والمنصات',e:"Update employee data in systems and platforms",m:[3],p:['1/2']},
+ {t:'تنظيم فعالية اندماج الموظفين',e:"Organize an employee engagement event",m:[1,3,5,7,9,12]},
+ {t:'تحديث بيانات الموظفين في الأنظمة والمنصات',e:"Update employee data in systems and platforms",m:[7],p:['2/2']},
  {t:'وضع الأهداف السنوية للموظفين',e:"Set employees' annual objectives",m:[1]}];
 const ALWAYS=[
- {t:'تنفيذ حملة استقطاب الوظائف الحرجة',e:"Run the critical-role recruitment campaign"},
+ {t:'تنفيذ حملة استقطاب الوظائف',e:"Run the recruitment campaign"},
  {t:'مراجعة وتحديث الأجور في نظام التأمينات الاجتماعية ومنصة قوى',e:"Review and update wages in the GOSI system and the Qiwa platform"},
- {t:'مراجعة الالتزام بالمتطلبات الحكومية ونسب التوطين',e:"Review compliance with government requirements and Saudization rates"},
- {t:'متابعة وتجديد التراخيص والتصاريح المستحقة',e:"Track and renew licenses and permits as they fall due"},
- {t:'رصد التحديثات التنظيمية وتقييم أثرها على الأعمال',e:"Monitor regulatory updates and assess their impact on operations"}];
+ {t:'برامج التدريب والتطوير المبني على الجدارات والتحول المؤسسي',e:"Deliver training and development programs based on competencies and institutional transformation"},
+ {t:'رصد التحديثات التنظيمية والتواصل بخصوصها وتقييم أثرها على الأعمال',e:"Monitor and communicate regulatory updates and assess their impact on operations"}];
 /* ====== نهاية البيانات ====== */
 
 
