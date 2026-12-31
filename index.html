@@ -249,7 +249,7 @@ ar:{dir:'rtl',c:'',k:'،',title:'التقويم السنوي',bar:' ',sub:'لق�
  of:m=>'خطة '+m,always:'إجراءات مستمرة كل شهر',
  MN:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
  WD:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WS:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],
- quarter:q=>'الربع '+['الأول','الثاني','الثالث','الرابع'][q],any:m=>'خلال شهر '+m,
+ quarter:q=>'الربع '+['الأول','الثاني','الثالث','الرابع'][q],any:'خلال الشهر',
  lock:'الإقفال',sal:'الرواتب',view:'طريقة العرض',vm:'الشهر',vq:'الربع',
  pm:'الشهر السابق',nm:'الشهر التالي',pq:'الربع السابق',nq:'الربع التالي',
  foot:'في حال إجراء أي تحديث على المواد، سيتم إعادة نشر الجدول السنوي الخاص بقطاع الموارد البشرية والشؤون الإدارية'},
@@ -257,7 +257,7 @@ en:{dir:'ltr',c:',',k:',',title:'Annual Calendar',bar:' | ',sub:'Human Resources
  of:m=>m+' plan',always:'Ongoing every month',
  MN:['January','February','March','April','May','June','July','August','September','October','November','December'],
  WD:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WS:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
- quarter:q=>'Q'+(q+1),any:m=>'During '+m,
+ quarter:q=>'Q'+(q+1),any:'During the month',
  lock:'Cut-off',sal:'Salary',view:'View',vm:'Month',vq:'Quarter',
  pm:'Previous month',nm:'Next month',pq:'Previous quarter',nq:'Next quarter',
  foot:'If any of these items are updated, the annual schedule of the Human Resources and Administrative Affairs Sector will be republished.'}};
@@ -281,7 +281,7 @@ function drawMonth(){
  const first=new Date(YEAR,mon-1,1).getDay(),len=new Date(YEAR,mon,0).getDate(),wd=d=>S.WD[(first+d-1)%7];
  $('mn').textContent=S.MN[mon-1]+' '+YEAR;
  /* الأعمال اللي ما لها تاريخ: قائمتين تحت الأيام */
- const lists=`<div class="ribs"><p>${S.any(S.MN[mon-1])}</p>${rib('m',S.of(S.MN[mon-1]),TASKS.filter(t=>t.m.includes(mon)).map(t=>name(t,mon)))}${rib('a',S.always,ALWAYS.map(S.t))}</div>`;
+ const lists=`<div class="ribs"><p>${S.any}</p>${rib('m',S.of(S.MN[mon-1]),TASKS.filter(t=>t.m.includes(mon)).map(t=>name(t,mon)))}${rib('a',S.always,ALWAYS.map(S.t))}</div>`;
  let h=`<div class="days">${S.WS.map(w=>`<b>${w}</b>`).join('')}</div>`;
  for(let s=1-first;s<=len;s+=7){
   const a=Math.max(1,s),z=Math.min(len,s+6);
