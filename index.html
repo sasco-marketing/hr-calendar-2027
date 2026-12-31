@@ -57,7 +57,6 @@ h3{font-size:21px;font-weight:700;color:var(--deep)}
 .lanes{min-height:11px;padding:2px 0 4px;column-gap:0}
 .lane{height:5px;background:var(--c);cursor:pointer;transition:opacity .2s}
 .lane.s{border-start-start-radius:9px;border-end-start-radius:9px}.lane.e{border-start-end-radius:9px;border-end-end-radius:9px}
-.cal h3 i{width:14px;height:14px;border-radius:5px;flex:none}
 main.wide{grid-template-columns:minmax(0,1fr)}
 [hidden]{display:none!important}
 .q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:row dense}
@@ -68,13 +67,14 @@ main.wide{grid-template-columns:minmax(0,1fr)}
 .cal section{margin-top:16px}
 footer{margin-top:20px;padding:16px 26px;text-align:center;font-size:16px;line-height:1.6}
 .ribs{display:grid;gap:4px;margin-bottom:16px}.ribs p{font-size:15px;color:var(--soft);padding-bottom:3px}
-.rib{background:var(--c);color:var(--on);border-radius:12px}
+.rib i,.cal h3 i{width:11px;height:11px;border-radius:50%;flex:none;background:var(--c)}
+.rib{background:#ffffff1a;border:1px solid #ffffff2b;border-radius:12px}
 .rib button{width:100%;min-height:34px;padding:3px 14px;display:flex;align-items:center;gap:10px;text-align:start;font-size:15px;font-weight:500;line-height:1.35}
 .rib span{flex:1}.rib svg{width:14px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .rib [aria-expanded=true] svg{transform:rotate(180deg)}
-.rib ul{padding:2px 14px 11px}.rib li{font-size:15px;line-height:1.45;padding:4px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
-.cal h3{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;padding-bottom:7px}.cal h3 i{background:var(--c)}
-.qb{background:var(--c);color:var(--on);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:500;line-height:1.4;display:flex;align-items:center}
+.rib button:hover{background:#ffffff1a;border-radius:11px}.rib ul{padding:2px 35px 11px 14px}.rib li{font-size:15px;line-height:1.45;padding:4px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.cal h3{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:500;padding-bottom:7px}
+.qb{background:#ffffff26;border:1px solid #ffffff2b;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:500;line-height:1.4;display:flex;align-items:center}
 .qb.in{border-start-start-radius:0;border-end-start-radius:0}.qb.out{border-start-end-radius:0;border-end-end-radius:0}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.wrap{padding-top:16px}header{gap:14px;margin-bottom:16px;padding:14px 18px}.logo{width:92px;padding:9px 10px;border-radius:16px}
@@ -241,9 +241,8 @@ const n0=new Date(),today=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
 const dated=TASKS.filter(t=>t.days);
 const cur=today.getFullYear()<YEAR?new Date(YEAR,0,1):today.getFullYear()>YEAR?new Date(YEAR,11,31):today;
 const QN=['الأول','الثاني','الثالث','الرابع'];
-/* لون شريط كل قسم بنفس ترتيب DEPTS، من دليل هوية ساسكو: Sea Blue, Bright Teal, Teal, Blue, Grey */
-const COL=['#00739a','#00aaa7','#008777','#009ade','#54565b'];
-const ON=['#fff','#000','#fff','#000','#fff'];
+/* لون نقطة كل قسم بنفس ترتيب DEPTS، من دليل هوية ساسكو: Sea Blue, Bright Teal, Green, Blue, White */
+const COL=['#00739a','#00aaa7','#80bc00','#009ade','#ffffff'];
 let mon=cur.getMonth()+1,sel=cur.getDate(),open=-1,view='month';
 
 const undated=(i,m)=>TASKS.filter(t=>t.d===i&&!t.days&&t.m.includes(m));
@@ -253,7 +252,7 @@ function drawMonth(){
  const act=DEPTS.map((_,i)=>i).filter(i=>undated(i,mon).length);
  if(!act.includes(open))open=-1;
  /* أشرطة الأعمال اللي ما لها تاريخ: مرة وحدة أعلى الأيام */
- let h=`<div class="ribs"><p>طوال ${MN[mon-1]}، في أي يوم من 1 إلى ${len}</p>${act.map(i=>`<div class="rib" style="--c:${COL[i]};--on:${ON[i]}"><button data-i="${i}" aria-expanded="${open===i}"><span>${DEPTS[i]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${open===i?`<ul>${undated(i,mon).map(t=>`<li>${t.t}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
+ let h=`<div class="ribs"><p>طوال ${MN[mon-1]}، في أي يوم من 1 إلى ${len}</p>${act.map(i=>`<div class="rib" style="--c:${COL[i]}"><button data-i="${i}" aria-expanded="${open===i}"><i></i><span>${DEPTS[i]}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>${open===i?`<ul>${undated(i,mon).map(t=>`<li>${t.t}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
  h+=`<div class="days">${WD.map(w=>`<b>${w.replace('ال','')}</b>`).join('')}</div>`;
  for(let s=1-first;s<=len;s+=7){
   const a=Math.max(1,s),z=Math.min(len,s+6);
@@ -282,7 +281,7 @@ function drawQuarter(){
    const a=k;while(k<2&&t.m.includes(ms[k+1]))k++;
    bars.push(`<div class="qb${t.m.includes(ms[a]-1)?' in':''}${t.m.includes(ms[k]+1)?' out':''}" style="grid-column:${a+1}/${k+2}">${t.t}</div>`);
   }
-  if(bars.length)h+=`<section style="--c:${COL[i]};--on:${ON[i]}"><h3><i></i>${n}</h3><div class="q3">${bars.join('')}</div></section>`;
+  if(bars.length)h+=`<section style="--c:${COL[i]}"><h3><i></i>${n}</h3><div class="q3">${bars.join('')}</div></section>`;
  });
  $('grid').innerHTML=h;
 }
