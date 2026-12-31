@@ -53,10 +53,10 @@ button.day:hover{background:#ffffff2b}
 .days b{text-align:center;font-weight:400;font-size:15px;color:var(--soft);padding-bottom:4px}
 [hidden]{display:none!important}
 .q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-auto-flow:row dense}
-.qm{background:#ffffff1a;border-radius:18px;padding:8px 14px 12px;display:flex;flex-wrap:wrap;gap:6px 8px}
+.qm{background:#ffffff1a;border-radius:18px;padding:4px 14px}
 .qm button{width:100%;text-align:start;font-size:22px;font-weight:700;min-height:44px}.qm button:hover{text-decoration:underline;text-underline-offset:6px}
-.qm span{display:flex;align-items:center;gap:6px;border-radius:12px;padding:4px 11px;font-size:15px;font-weight:500}
-.qm .lock{background:var(--close);color:#1b2a4a}.qm .sal{background:var(--pay);color:#1b2a4a}.qm .face{width:20px}
+
+
 .cal section{margin-top:16px}
 footer{margin-top:20px;padding:16px 26px;text-align:center;font-size:16px;line-height:1.6}
 #grid{position:relative}
@@ -88,9 +88,9 @@ button.day.lock:hover{background:var(--close)}button.day.sal:hover{background:#0
 [lang=en] h2{font-size:clamp(30px,4vw,42px)}
 @media(max-width:740px){.wrap{padding-top:46px}header{position:relative}#lang{position:absolute;top:-35px;inset-inline-end:6px}[dir=rtl] #lang{left:6px;right:auto}[dir=ltr] #lang{right:6px;left:auto}h1{font-size:24px}#sub{font-size:14px}header{gap:24px;margin-bottom:16px;padding:14px 18px}.logo{width:84px}
  .glass{border-radius:26px}
- .cal{padding:16px 12px 18px}.top{padding-inline:8px}.top{flex-wrap:wrap}.top h2{flex:1 1 100%;font-size:clamp(23px,7.6vw,33px)}[lang=en] .seg button{padding:0 12px}.seg{margin-inline-end:auto}.days{column-gap:2px}.days b{font-size:13px}.day{height:46px;font-size:18px;border-radius:13px;flex-direction:column;gap:0}.q3{gap:4px}.rib button{min-height:42px}.qm{padding:4px 6px 9px;border-radius:14px}.qm button{font-size:17px}.qm span{font-size:13px;padding:3px 6px;gap:3px;white-space:nowrap}.qm .face{width:14px}.qb{font-size:13px;padding:7px 8px;border-radius:10px}.day small{display:none}.day.sal .face{width:20px}
+ .cal{padding:16px 12px 18px}.top{padding-inline:8px}.top{flex-wrap:wrap}.top h2{flex:1 1 100%;font-size:clamp(23px,7.6vw,33px)}[lang=en] .seg button{padding:0 12px}.seg{margin-inline-end:auto}.days{column-gap:2px}.days b{font-size:13px}.day{height:46px;font-size:18px;border-radius:13px;flex-direction:column;gap:0}.q3{gap:4px}.rib button{min-height:42px}.qm{padding:2px 6px;border-radius:14px}.qm button{font-size:17px}.qb{font-size:13px;padding:7px 8px;border-radius:10px}.day small{display:none}.day.sal .face{width:20px}
 }
-@media(max-width:374px){h1{font-size:20px}#sub{font-size:13px}.top{gap:6px}.top>button{width:40px;height:40px}.seg button{height:34px}[lang=en] .seg button{padding:0 8px;font-size:15px}[lang=en] .qm button{font-size:13px}[lang=en] .qb{font-size:12px;padding:7px 5px;hyphens:auto;overflow-wrap:anywhere}[lang=en] .qm .face{display:none}}
+@media(max-width:374px){h1{font-size:20px}#sub{font-size:13px}.top{gap:6px}.top>button{width:40px;height:40px}.seg button{height:34px}[lang=en] .seg button{padding:0 8px;font-size:15px}[lang=en] .qm button{font-size:13px}[lang=en] .qb{font-size:12px;padding:7px 5px;hyphens:auto;overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.note{background:#1b2a4a}.glass{background:#1b2a4a;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
@@ -314,7 +314,7 @@ function note(t,day){
 function drawQuarter(){
  const q=Math.floor((mon-1)/3),ms=[q*3+1,q*3+2,q*3+3];
  $('mn').textContent=S.quarter(q)+' '+YEAR;
- let h='<div class="q3">'+ms.map(m=>`<div class="qm"><button data-m="${m}">${S.MN[m-1]}</button>${dated.map(t=>`<span class="${t.k}"><b>${t.days[m-1]}</b> ${t.k==='sal'?S.sal+FACE:S.lock}</span>`).join('')}</div>`).join('')+'</div>';
+ let h='<div class="q3">'+ms.map(m=>`<div class="qm"><button data-m="${m}">${S.MN[m-1]}</button></div>`).join('')+'</div>';
  const bars=[];
  for(const t of TASKS)for(let k=0;k<3;k++)if(t.m.includes(ms[k])){
   const a=k;while(k<2&&t.m.includes(ms[k+1]))k++;
